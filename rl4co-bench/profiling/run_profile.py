@@ -32,14 +32,16 @@ class Case(NamedTuple):
     n: int
     b: int
     k: int
+    decode_type: str | None = None
 
     @property
     def name(self):
-        return f"n{self.n}-b{self.b}-k{self.k}"
+        suffix = "-multi" if self.k == 1 and self.strategy == "multistart_greedy" else ""
+        return f"n{self.n}-b{self.b}-k{self.k}{suffix}"
 
     @property
     def strategy(self):
-        return "greedy" if self.k == 1 else "multistart_greedy"
+        return self.decode_type or ("greedy" if self.k == 1 else "multistart_greedy")
 
 
 def utc_now():
@@ -75,15 +77,22 @@ def read_sweep(path, wanted):
     config = read_json(path)
     if config.get("schema") != SWEEP_SCHEMA:
         raise ValueError(f"Unknown sweep schema in {path}")
-    for key in ("seed", "cpu_threads", "warmup_batches", "timed_batches", "profile_batches"):
+    config.setdefault("first_batch", 0)
+    for key in ("seed", "cpu_threads", "warmup_batches", "timed_batches", "profile_batches", "first_batch"):
         value = config.get(key)
-        if type(value) is not int or value < (0 if key == "seed" else 1):
-            raise ValueError(f"{key} must be a positive integer (seed may be zero)")
+        minimum = 0 if key in ("seed", "profile_batches", "first_batch") else 1
+        if type(value) is not int or value < minimum:
+            raise ValueError(f"{key} must be an integer of at least {minimum}")
 
     cases = []
     for row in config["cases"]:
         case = Case(**row)
-        if any(type(value) is not int or value < 1 for value in case) or case.k > case.n:
+        if (
+            any(type(value) is not int or value < 1 for value in (case.n, case.b, case.k))
+            or case.k > case.n
+            or case.decode_type not in (None, "greedy", "multistart_greedy")
+            or (case.k > 1 and case.strategy == "greedy")
+        ):
             raise ValueError(f"Invalid case n/b/k: {case}")
         cases.append(case)
     names = {case.name for case in cases}
@@ -210,7 +219,7 @@ def run_case(torch, TensorDict, env, policy, coords, device, config, case, folde
     num_full_batches = len(coords) // case.b
 
     def batch_at(i):
-        offset = (i % num_full_batches) * case.b
+        offset = ((i + config["first_batch"]) % num_full_batches) * case.b
         return coords[offset : offset + case.b], offset
 
     def call(batch, annotate=False):
@@ -240,21 +249,23 @@ def run_case(torch, TensorDict, env, policy, coords, device, config, case, folde
         if device.type == "cuda":
             metadata["peak_cuda_memory_bytes"] = torch.cuda.max_memory_allocated(device)
 
-        metadata["phase"] = "profiling"
-        with torch.profiler.profile(activities=traces, with_stack=True) as profiler:
-            for i in range(config["profile_batches"]):
-                call(batch_at(i)[0], annotate=True)
-                profiler.step()
-        trace = folder / "trace.json"
-        profiler.export_chrome_trace(str(trace))
+        if config["profile_batches"]:
+            metadata["phase"] = "profiling"
+            with torch.profiler.profile(activities=traces, with_stack=True) as profiler:
+                for i in range(config["profile_batches"]):
+                    call(batch_at(i)[0], annotate=True)
+                    profiler.step()
+            trace = folder / "trace.json"
+            profiler.export_chrome_trace(str(trace))
 
     metadata["phase"] = "validation"
-    with trace.open(encoding="utf-8") as f:
-        events = json.load(f)["traceEvents"]
-    if sum(event.get("name") == "benchmark.inference" and event.get("ph") == "X" for event in events) != config["profile_batches"]:
-        raise ValueError("Profiler trace is missing one or more benchmark.inference markers")
-    if device.type == "cuda" and not any(event.get("cat") == "kernel" and event.get("ph") == "X" for event in events):
-        raise ValueError("Profiler trace has no GPU kernel events, so CUDA attribution cannot proceed")
+    if config["profile_batches"]:
+        with trace.open(encoding="utf-8") as f:
+            events = json.load(f)["traceEvents"]
+        if sum(event.get("name") == "benchmark.inference" and event.get("ph") == "X" for event in events) != config["profile_batches"]:
+            raise ValueError("Profiler trace is missing one or more benchmark.inference markers")
+        if device.type == "cuda" and not any(event.get("cat") == "kernel" and event.get("ph") == "X" for event in events):
+            raise ValueError("Profiler trace has no GPU kernel events, so CUDA attribution cannot proceed")
 
     def route_rows():
         for i, (offset, route, reward) in enumerate(outputs):
@@ -320,10 +331,27 @@ def run(args):
     # Prepare every case's fixed inputs before any timing or output creation.
     inputs = {}
     manifests = {}
-    instance_options = {"directory": args.instances} if args.instances else {}
-    for n in sorted({case.n for case in cases}):
-        arrays, manifests[str(n)] = load_instance_set(f"tsp{n}", **instance_options)
-        inputs[n] = torch.tensor(arrays["locs"], dtype=torch.float32, device="cpu")
+    sizes = sorted({case.n for case in cases})
+    if args.nested_tsp:
+        import numpy as np
+
+        from prepare_dense import POOL_SEED, POOL_SHA256, hash_coords, load_pool
+
+        pool = load_pool(args.nested_tsp)
+        if sizes[-1] > pool.shape[1]:
+            raise ValueError("Requested more cities than the frozen dense pool contains")
+        for n in sizes:
+            coords = np.ascontiguousarray(pool[:, :n])
+            inputs[n] = torch.from_numpy(coords)
+            manifests[str(n)] = {
+                "count": len(coords), "size": n, "seed": POOL_SEED,
+                "coordinates_sha256": hash_coords(coords), "pool_sha256": POOL_SHA256,
+            }
+    else:
+        instance_options = {"directory": args.instances} if args.instances else {}
+        for n in sizes:
+            arrays, manifests[str(n)] = load_instance_set(f"tsp{n}", **instance_options)
+            inputs[n] = torch.tensor(arrays["locs"], dtype=torch.float32, device="cpu")
     policy = policy.to(device=device, dtype=torch.float32).eval()
 
     output.mkdir(parents=True, exist_ok=False)
@@ -371,6 +399,10 @@ def run(args):
             write_json(folder / "case.json", case_meta)
             try:
                 env = TSPEnv(generator_params={"num_loc": case.n}, check_solution=False, seed=config["seed"])
+                if case.strategy == "multistart_greedy" and case.k == 1:
+                    # An explicit num_starts=1 disables multistart in the pinned
+                    # strategy. Resolve the budget via its native environment hook.
+                    env.get_num_starts = lambda td: 1
                 run_case(torch, TensorDict, env, policy, inputs[case.n], device, config, case, folder, case_meta)
                 case_meta["status"] = "ok"
                 successes += 1
@@ -400,7 +432,9 @@ def run(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True, help="new output directory")
-    parser.add_argument("--instances", type=Path, help="verified fixed-input directory override")
+    inputs = parser.add_mutually_exclusive_group()
+    inputs.add_argument("--instances", type=Path, help="verified fixed-input directory override")
+    inputs.add_argument("--nested-tsp", type=Path, help="verified dense TSP pool from prepare_dense.py")
     parser.add_argument("--config", type=Path, help="profile sweep JSON override")
     parser.add_argument("--case", action="append", default=[], help="run a specific case ID; repeat as needed")
     parser.add_argument("--checkpoint", type=Path, help="trained TSP AM policy state dict or Lightning checkpoint")

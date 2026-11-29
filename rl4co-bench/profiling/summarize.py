@@ -191,7 +191,8 @@ def case_metrics(folder: Path, metadata: dict, *, measurement: bool) -> dict:
         "instances_per_second": 1000 * total_instances / sum(latencies),
         "mean_tour_length": statistics.fmean(row["cost"] for row in routes),
         "peak_cuda_memory_bytes": metadata.get("peak_cuda_memory_bytes"),
-        **trace_metrics(folder / "trace.json", require_cuda=measurement),
+        **(trace_metrics(folder / "trace.json", require_cuda=measurement)
+           if metadata["profile_batches"] else {"trace_batches": 0}),
     }
 
 

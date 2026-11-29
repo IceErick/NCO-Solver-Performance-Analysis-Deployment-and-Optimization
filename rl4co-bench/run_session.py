@@ -22,6 +22,8 @@ def main() -> int:
     parser.add_argument("--checkpoint", required=True, type=Path, help="Trained AM policy weights")
     parser.add_argument("--checkpoint-source", required=True, help="Checkpoint origin and training size")
     parser.add_argument("--policy-kwargs", type=Path, help="Constructor options for a nondefault AM checkpoint")
+    parser.add_argument("--config", type=Path, help="Sweep configuration JSON")
+    parser.add_argument("--nested-tsp", type=Path, help="Verified dense TSP coordinate pool")
     parser.add_argument("--device", type=int, default=0, help="Visible CUDA device index")
     parser.add_argument("--case", action="append", default=[], help="Run only this sweep case (repeatable)")
     selection = parser.add_mutually_exclusive_group(required=True)
@@ -48,6 +50,10 @@ def main() -> int:
         run("envs/session.py", "--output", calibration, "--device", args.device, *ref_args)
 
         trace_args = []
+        if args.config is not None:
+            trace_args += ["--config", args.config]
+        if args.nested_tsp is not None:
+            trace_args += ["--nested-tsp", args.nested_tsp]
         if args.policy_kwargs is not None:
             trace_args += ["--policy-kwargs", args.policy_kwargs]
         for case in args.case:
