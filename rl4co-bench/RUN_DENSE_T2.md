@@ -64,3 +64,17 @@ and validated tours. Block 1 also preserves raw Chrome traces. The existing
 calibration gate records and stops on a drift flag. Keep that record and
 review the environment before retrying into a fresh block directory.
 The final report under `dense-report/` provides the combined CSV and figure.
+
+## Batch size and starts follow-up
+
+Use a fresh campaign directory and the same physical GPU UUID and checkpoint
+as the dense result. Pass `--design batch-starts` to both `prepare_dense.py`
+and `summarize_dense.py`; the other commands above are the same. This repeats
+17 batch sizes (1 and 4 through 64 in steps of 4) and all 16 integer start
+budgets at TSP-100. Keep all three blocks, the same pinned input pool, and
+the same calibration requirements. No city-size cases are added.
+
+The final `batch-starts-report/` holds 33 configurations and up to 3,168
+unprofiled batch timings. The figure includes throughput for the batch-size
+sweep and paired-input tour length for the starts sweep. It describes this
+follow-up campaign separately from the earlier dense sweep.

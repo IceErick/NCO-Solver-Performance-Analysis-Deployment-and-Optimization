@@ -13,6 +13,9 @@ import numpy as np
 CITY_COUNTS = tuple(range(100, 1001, 20))
 BATCH_SIZES = (1, *range(8, 65, 8))
 START_COUNTS = (1, 4, 8, 12, 16)
+DESIGNS = ("dense", "batch-starts")
+FOLLOWUP_BATCH_SIZES = (1, *range(4, 65, 4))
+FOLLOWUP_START_COUNTS = tuple(range(1, 17))
 POOL_SIZE = 2048
 POOL_SEED = 20261129
 POOL_SHA256 = 'c71da38638d5a3d3cef860890b78688a45e10a916660ba1ed8ec37a161a56208'
@@ -33,7 +36,14 @@ def load_pool(path: Path) -> np.ndarray:
     return pool
 
 
-def cases() -> list[dict]:
+def cases(design: str = "dense") -> list[dict]:
+    if design == "batch-starts":
+        return [
+            *[dict(n=100, b=b, k=1) for b in FOLLOWUP_BATCH_SIZES],
+            *[dict(n=100, b=16, k=k, decode_type="multistart_greedy") for k in FOLLOWUP_START_COUNTS],
+        ]
+    if design != "dense":
+        raise ValueError(f"Unknown design: {design}")
     return [
         *[dict(n=n, b=16, k=1) for n in CITY_COUNTS],
         *[dict(n=100, b=b, k=1) for b in BATCH_SIZES if b != 16],
@@ -41,8 +51,8 @@ def cases() -> list[dict]:
     ]
 
 
-def config(block: int) -> dict:
-    order = cases()
+def config(block: int, design: str = "dense") -> dict:
+    order = cases(design)
     random.Random(POOL_SEED + block).shuffle(order)
     return {
         "schema": "rl4co-bench/profile-sweep@1",
@@ -59,6 +69,7 @@ def config(block: int) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True, help="New design directory")
+    parser.add_argument("--design", choices=DESIGNS, default="dense")
     args = parser.parse_args()
     target = args.output
     target.mkdir(parents=True, exist_ok=False)
@@ -69,8 +80,8 @@ def main() -> None:
     with (target / "pool.npy").open("xb") as out:
         np.save(out, pool, allow_pickle=False)
     for block in range(1, REPEATS + 1):
-        (target / f"block-{block}.json").write_text(json.dumps(config(block), indent=2) + "\n")
-    print(f"{len(cases())} cases, {REPEATS} blocks; {target}")
+        (target / f"block-{block}.json").write_text(json.dumps(config(block, args.design), indent=2) + "\n")
+    print(f"{len(cases(args.design))} cases, {REPEATS} blocks; {target}")
 
 
 if __name__ == "__main__":
