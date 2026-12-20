@@ -1,4 +1,14 @@
 __pycache__/
 *.pyc
-/results/*
 /checkpoints/
+*.pt
+
+# Publish only the curated tables and checksums. Keep raw runs and host metadata private.
+/results/*
+!/results/cases.csv
+!/results/timings.csv
+!/results/SHA256SUMS
+!/results/traces/
+/results/traces/*
+!/results/traces/*.csv
+!/results/traces/scalar_reads.json

@@ -36,7 +36,6 @@ authors = [
     { name = "AI4CO" },
 ]
 requires-python = ">=3.10"
-readme = "README.md"
 license = "MIT"
 keywords = [
     "reinforcement learning",
@@ -84,23 +83,6 @@ graph = ["torch_geometric"]
 routing = [
     "numba>=0.58.1",
     "pyvrp>=0.9.0 ; python_version < '4.0'",
-]
-docs = [
-    "mkdocs",
-    "mkdocs-material",
-    "mkdocstrings-python",
-    "mike",
-    "mkdocs-jupyter",
-    "mkdocs-redirects",
-    "mkdocs-autolinks-plugin",
-    "griffe-typingdoc",
-    "griffe-inherited-docstrings",
-    "griffe",
-    "black",
-    "mkdocs-same-dir",
-    "mdx-breakless-lists",
-    "mdx-truly-sane-lists",
-    "markdown-gfm-admonition",
 ]
 
 [project.urls]

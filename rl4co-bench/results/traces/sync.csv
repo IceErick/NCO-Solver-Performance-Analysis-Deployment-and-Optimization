@@ -1,0 +1,71 @@
+campaign,case,phase,enclosing_op,nearest_frame,api,calls,api_ms
+initial,n100-b16-k1,h2d,aten::copy_,unrecorded,cudaStreamSynchronize,1,0.003377
+initial,n100-b16-k1,reset,aten::_local_scalar_dense,rl4co/envs/common/base.py(135): reset,cudaStreamSynchronize,2,0.0064670000000000005
+initial,n100-b16-k1,reset,aten::copy_,rl4co/envs/common/base.py(135): reset,cudaStreamSynchronize,1,0.0028039999999999996
+initial,n100-b16-k1,loop_other,aten::_local_scalar_dense,rl4co/models/common/constructive/base.py(154): forward,cudaStreamSynchronize,101,0.35890199999999994
+initial,n100-b16-k1,decoder_forward,aten::_local_scalar_dense,rl4co/models/nn/env_embeddings/context.py(116): forward,cudaStreamSynchronize,100,0.34368199999999993
+initial,n100-b16-k1,decoder_forward,aten::_local_scalar_dense,rl4co/models/nn/attention.py(274): forward,cudaStreamSynchronize,100,0.30810999999999994
+initial,n100-b16-k1,select_action,aten::_local_scalar_dense,rl4co/utils/decoding.py(387): greedy,cudaStreamSynchronize,100,0.34764699999999993
+initial,n100-b16-k1,environment_step,aten::_local_scalar_dense,rl4co/envs/routing/tsp/env.py(60): _step,cudaStreamSynchronize,100,0.34305299999999994
+initial,n100-b16-k1,policy_other,aten::_local_scalar_dense,rl4co/utils/decoding.py(38): get_log_likelihood,cudaStreamSynchronize,1,0.003468
+initial,n100-b16-k1,d2h,aten::copy_,unrecorded,cudaStreamSynchronize,2,0.001596
+size,n100-b16-k1,h2d,aten::copy_,unrecorded,cudaStreamSynchronize,1,0.0017900000000000001
+size,n100-b16-k1,reset,aten::_local_scalar_dense,rl4co/envs/common/base.py(135): reset,cudaStreamSynchronize,2,0.005955
+size,n100-b16-k1,reset,aten::copy_,rl4co/envs/common/base.py(135): reset,cudaStreamSynchronize,1,0.002738
+size,n100-b16-k1,loop_other,aten::_local_scalar_dense,rl4co/models/common/constructive/base.py(154): forward,cudaStreamSynchronize,101,0.320665
+size,n100-b16-k1,decoder_forward,aten::_local_scalar_dense,rl4co/models/nn/env_embeddings/context.py(116): forward,cudaStreamSynchronize,100,0.33142199999999994
+size,n100-b16-k1,decoder_forward,aten::_local_scalar_dense,rl4co/models/nn/attention.py(274): forward,cudaStreamSynchronize,100,0.265462
+size,n100-b16-k1,select_action,aten::_local_scalar_dense,rl4co/utils/decoding.py(387): greedy,cudaStreamSynchronize,100,0.30631800000000003
+size,n100-b16-k1,environment_step,aten::_local_scalar_dense,rl4co/envs/routing/tsp/env.py(60): _step,cudaStreamSynchronize,100,0.3198219999999998
+size,n100-b16-k1,policy_other,aten::_local_scalar_dense,rl4co/utils/decoding.py(38): get_log_likelihood,cudaStreamSynchronize,1,0.003077
+size,n100-b16-k1,d2h,aten::copy_,unrecorded,cudaStreamSynchronize,2,0.0016960000000000002
+size,n200-b16-k1,h2d,aten::copy_,unrecorded,cudaStreamSynchronize,1,0.00176
+size,n200-b16-k1,reset,aten::_local_scalar_dense,rl4co/envs/common/base.py(135): reset,cudaStreamSynchronize,2,0.00613
+size,n200-b16-k1,reset,aten::copy_,rl4co/envs/common/base.py(135): reset,cudaStreamSynchronize,1,0.002621
+size,n200-b16-k1,loop_other,aten::_local_scalar_dense,rl4co/models/common/constructive/base.py(154): forward,cudaStreamSynchronize,201,0.6256239999999998
+size,n200-b16-k1,decoder_forward,aten::_local_scalar_dense,rl4co/models/nn/env_embeddings/context.py(116): forward,cudaStreamSynchronize,200,0.66682
+size,n200-b16-k1,decoder_forward,aten::_local_scalar_dense,rl4co/models/nn/attention.py(274): forward,cudaStreamSynchronize,200,0.544068
+size,n200-b16-k1,select_action,aten::_local_scalar_dense,rl4co/utils/decoding.py(387): greedy,cudaStreamSynchronize,200,0.610179
+size,n200-b16-k1,environment_step,aten::_local_scalar_dense,rl4co/envs/routing/tsp/env.py(60): _step,cudaStreamSynchronize,200,0.6448730000000001
+size,n200-b16-k1,policy_other,aten::_local_scalar_dense,rl4co/utils/decoding.py(38): get_log_likelihood,cudaStreamSynchronize,1,0.003213
+size,n200-b16-k1,d2h,aten::copy_,unrecorded,cudaStreamSynchronize,2,0.00214
+size,n1000-b16-k1,h2d,aten::copy_,unrecorded,cudaStreamSynchronize,1,0.004213
+size,n1000-b16-k1,reset,aten::_local_scalar_dense,rl4co/envs/common/base.py(135): reset,cudaStreamSynchronize,2,0.005764999999999999
+size,n1000-b16-k1,reset,aten::copy_,rl4co/envs/common/base.py(135): reset,cudaStreamSynchronize,1,0.002599
+size,n1000-b16-k1,loop_other,aten::_local_scalar_dense,rl4co/models/common/constructive/base.py(154): forward,cudaStreamSynchronize,1001,6.304138999999995
+size,n1000-b16-k1,decoder_forward,aten::_local_scalar_dense,rl4co/models/nn/env_embeddings/context.py(116): forward,cudaStreamSynchronize,1000,3.2284690000000027
+size,n1000-b16-k1,decoder_forward,aten::_local_scalar_dense,rl4co/models/nn/attention.py(274): forward,cudaStreamSynchronize,1000,2.589756999999997
+size,n1000-b16-k1,select_action,aten::_local_scalar_dense,rl4co/utils/decoding.py(387): greedy,cudaStreamSynchronize,1000,2.9698749999999987
+size,n1000-b16-k1,environment_step,aten::_local_scalar_dense,rl4co/envs/routing/tsp/env.py(60): _step,cudaStreamSynchronize,1000,3.0806439999999937
+size,n1000-b16-k1,policy_other,aten::_local_scalar_dense,rl4co/utils/decoding.py(38): get_log_likelihood,cudaStreamSynchronize,1,0.003476
+size,n1000-b16-k1,d2h,aten::copy_,unrecorded,cudaStreamSynchronize,2,0.003002
+batch,n100-b16-k1,h2d,aten::copy_,unrecorded,cudaStreamSynchronize,1,0.001921
+batch,n100-b16-k1,reset,aten::_local_scalar_dense,rl4co/envs/common/base.py(135): reset,cudaStreamSynchronize,2,0.0061909999999999995
+batch,n100-b16-k1,reset,aten::copy_,rl4co/envs/common/base.py(135): reset,cudaStreamSynchronize,1,0.002781
+batch,n100-b16-k1,loop_other,aten::_local_scalar_dense,rl4co/models/common/constructive/base.py(154): forward,cudaStreamSynchronize,101,0.334236
+batch,n100-b16-k1,decoder_forward,aten::_local_scalar_dense,rl4co/models/nn/env_embeddings/context.py(116): forward,cudaStreamSynchronize,100,0.34410600000000013
+batch,n100-b16-k1,decoder_forward,aten::_local_scalar_dense,rl4co/models/nn/attention.py(274): forward,cudaStreamSynchronize,100,0.30863699999999994
+batch,n100-b16-k1,select_action,aten::_local_scalar_dense,rl4co/utils/decoding.py(387): greedy,cudaStreamSynchronize,100,0.320401
+batch,n100-b16-k1,environment_step,aten::_local_scalar_dense,rl4co/envs/routing/tsp/env.py(60): _step,cudaStreamSynchronize,100,0.32877800000000007
+batch,n100-b16-k1,policy_other,aten::_local_scalar_dense,rl4co/utils/decoding.py(38): get_log_likelihood,cudaStreamSynchronize,1,0.003093
+batch,n100-b16-k1,d2h,aten::copy_,unrecorded,cudaStreamSynchronize,2,0.0016519999999999998
+batch,n100-b1-k1,h2d,aten::copy_,unrecorded,cudaStreamSynchronize,1,0.002198
+batch,n100-b1-k1,reset,aten::_local_scalar_dense,rl4co/envs/common/base.py(135): reset,cudaStreamSynchronize,2,0.006926
+batch,n100-b1-k1,reset,aten::copy_,rl4co/envs/common/base.py(135): reset,cudaStreamSynchronize,1,0.0026089999999999998
+batch,n100-b1-k1,loop_other,aten::_local_scalar_dense,rl4co/models/common/constructive/base.py(154): forward,cudaStreamSynchronize,101,0.34118600000000004
+batch,n100-b1-k1,decoder_forward,aten::_local_scalar_dense,rl4co/models/nn/env_embeddings/context.py(116): forward,cudaStreamSynchronize,100,0.34022600000000014
+batch,n100-b1-k1,decoder_forward,aten::_local_scalar_dense,rl4co/models/nn/attention.py(274): forward,cudaStreamSynchronize,100,0.34821199999999985
+batch,n100-b1-k1,select_action,aten::_local_scalar_dense,rl4co/utils/decoding.py(387): greedy,cudaStreamSynchronize,100,0.338333
+batch,n100-b1-k1,environment_step,aten::_local_scalar_dense,rl4co/envs/routing/tsp/env.py(60): _step,cudaStreamSynchronize,100,0.337731
+batch,n100-b1-k1,policy_other,aten::_local_scalar_dense,rl4co/utils/decoding.py(38): get_log_likelihood,cudaStreamSynchronize,1,0.003246
+batch,n100-b1-k1,d2h,aten::copy_,unrecorded,cudaStreamSynchronize,2,0.0015910000000000002
+batch,n100-b64-k1,h2d,aten::copy_,unrecorded,cudaStreamSynchronize,1,0.001877
+batch,n100-b64-k1,reset,aten::_local_scalar_dense,rl4co/envs/common/base.py(135): reset,cudaStreamSynchronize,2,0.006144
+batch,n100-b64-k1,reset,aten::copy_,rl4co/envs/common/base.py(135): reset,cudaStreamSynchronize,1,0.0027
+batch,n100-b64-k1,loop_other,aten::_local_scalar_dense,rl4co/models/common/constructive/base.py(154): forward,cudaStreamSynchronize,101,0.3330929999999999
+batch,n100-b64-k1,decoder_forward,aten::_local_scalar_dense,rl4co/models/nn/env_embeddings/context.py(116): forward,cudaStreamSynchronize,100,0.32988299999999987
+batch,n100-b64-k1,decoder_forward,aten::_local_scalar_dense,rl4co/models/nn/attention.py(274): forward,cudaStreamSynchronize,100,0.2872989999999999
+batch,n100-b64-k1,select_action,aten::_local_scalar_dense,rl4co/utils/decoding.py(387): greedy,cudaStreamSynchronize,100,0.3178310000000002
+batch,n100-b64-k1,environment_step,aten::_local_scalar_dense,rl4co/envs/routing/tsp/env.py(60): _step,cudaStreamSynchronize,100,0.33857799999999993
+batch,n100-b64-k1,policy_other,aten::_local_scalar_dense,rl4co/utils/decoding.py(38): get_log_likelihood,cudaStreamSynchronize,1,0.00312
+batch,n100-b64-k1,d2h,aten::copy_,unrecorded,cudaStreamSynchronize,2,0.001936

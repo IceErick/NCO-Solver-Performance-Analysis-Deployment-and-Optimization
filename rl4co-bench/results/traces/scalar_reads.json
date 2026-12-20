@@ -1,0 +1,85 @@
+{
+  "schema": "rl4co-bench/o2-scalars@1",
+  "measurement": false,
+  "device": "cpu",
+  "model": "AttentionModelPolicy",
+  "execution": "eager_fp32_eval_inference_mode",
+  "weights": "checkpoint",
+  "checkpoint_sha256": "3b3ee6526580b8a8c2d3071bda574cd4baf2a44666b8d8998367a26954c213c3",
+  "seed": 73911,
+  "cpu_threads": 1,
+  "interop_threads": 1,
+  "assertions_enabled": true,
+  "case": {
+    "n": 100,
+    "b": 16,
+    "k": 1,
+    "decode_type": "greedy"
+  },
+  "batches_probed": 1,
+  "first_instance_index": 0,
+  "tsp100_sha256": "655dd811865a5cfbd6ed30c6fc9f971783153db7bdc97cfb108cc8ebb25e4c90",
+  "rl4co_tree": "5d4d4835f4bc6b9a346aeb2500e2038136039cc4",
+  "python": "3.11.17",
+  "torch": "2.14.1",
+  "torchrl": "0.14.0",
+  "tensordict": "0.14.2",
+  "validated_routes_per_pass": 16,
+  "identical_routes_and_rewards": true,
+  "total_scalar_reads": 504,
+  "nearest_rl4co_callers": [
+    {
+      "path": "rl4co/rl4co/models/common/constructive/base.py",
+      "line": 226,
+      "function": "forward",
+      "op": "aten.is_nonzero.default",
+      "count": 101
+    },
+    {
+      "path": "rl4co/rl4co/models/nn/env_embeddings/context.py",
+      "line": 120,
+      "function": "forward",
+      "op": "aten.item.default",
+      "count": 100
+    },
+    {
+      "path": "rl4co/rl4co/models/nn/attention.py",
+      "line": 296,
+      "function": "forward",
+      "op": "aten.is_nonzero.default",
+      "count": 100
+    },
+    {
+      "path": "rl4co/rl4co/utils/decoding.py",
+      "line": 393,
+      "function": "greedy",
+      "op": "aten.is_nonzero.default",
+      "count": 100
+    },
+    {
+      "path": "rl4co/rl4co/envs/routing/tsp/env.py",
+      "line": 63,
+      "function": "_step",
+      "op": "aten.is_nonzero.default",
+      "count": 100
+    },
+    {
+      "path": "rl4co/rl4co/envs/common/base.py",
+      "line": 143,
+      "function": "reset",
+      "op": "aten.is_nonzero.default",
+      "count": 2
+    },
+    {
+      "path": "rl4co/rl4co/utils/decoding.py",
+      "line": 56,
+      "function": "get_log_likelihood",
+      "op": "aten.is_nonzero.default",
+      "count": 1
+    }
+  ],
+  "limits": [
+    "CPU control-flow diagnostic only. Counts do not measure CUDA synchronization, time or quality.",
+    "A caller may delegate a read to another library. Counts depend on dispatch and enabled assertions."
+  ]
+}

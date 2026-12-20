@@ -1,2 +1,9 @@
-# osx system file
+# Local OS, editor and test state
 .DS_Store
+.vscode/
+*.code-workspace
+.pytest_cache/
+.ruff_cache/
+
+# Submitted academic material stays local.
+/docs/
